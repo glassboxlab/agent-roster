@@ -4,14 +4,19 @@
 
 [中文说明](./README_CN.md)
 
+<p align="center"><img src="assets/demo.gif" alt="agent-roster web board: sessions grouped by needs approval, your turn, working and parked; clicking a card jumps to its terminal tab" width="768"></p>
+
 ```
-$ agent-roster
-12 agent sessions · 5 waiting on you
-⛔ needs approval  Claude  api-server         Headroom :8787 ttys005  40s  approve: Edit
-🟡 your turn       Claude  water-research     direct         ttys010  11m  The code bugs are fixed, all the analyses…
-🟡 your turn       Codex   web                direct         ttys012  3m   All 128 tests pass…
-🟢 working         Claude  zooa               Headroom :8787 ttys013  2m   Bash nice -n 10 python run.py
-💤 parked          Antigr… cloud-dashboard    Headroom :8787 ttys028  11h  Done! Each repo idea now has…
+$ agent-roster --demo
+8 agent sessions · 3 waiting on you
+⛔ needs approval   Claude  api-gateway              direct         ttys004  42s  approve: Edit
+🟡 your turn       Codex   web-app                  direct         ttys006  2m   All 128 tests pass. Should I open the pul…
+🟡 your turn       Claude  paper-draft              LiteLLM :4000  ttys008  6m   Section 4 is rewritten and the figures ar…
+🟢 working         Claude  data-pipeline            direct         ttys010  1m   Bash pytest tests/ -x
+🟢 working         Antigr… mobile-ui                direct         ttys012  3m   Converting the settings screen to the new…
+🟢 working         Claude  infra-terraform          gateway.examp… ttys014  4m   Read modules/vpc/main.tf
+💤 parked          Claude  docs-site                direct         ttys016  2h   The docs build is green and deployed to t…
+💤 parked          Codex   cli-tool                 direct         ttys018  5h   Release 2.3.0 is tagged and the changelog…
 ```
 
 - **Zero setup.** No hooks, no wrapper, nothing to install into your agents. It reads what the CLIs already write (`~/.claude/sessions`, transcripts, `~/.codex/sessions`, `~/.gemini/antigravity-cli`) and the process table.
@@ -28,6 +33,7 @@ npx agent-roster --watch --notify   # live, with a macOS notification when one n
 npx agent-roster --serve         # web board at http://127.0.0.1:4320
 npx agent-roster --json          # for scripts, status bars, dashboards
 npx agent-roster focus <pid>     # bring that session's tab to the front
+npx agent-roster --demo --serve  # try the board with made-up sessions
 ```
 
 Extra Claude config dirs: they are found automatically when named `~/.claude-*`; otherwise set `AGENT_ROSTER_CLAUDE_DIRS=/path/a:/path/b`.

@@ -4,6 +4,8 @@
 
 [English](./README.md)
 
+<p align="center"><img src="assets/demo.gif" alt="agent-roster 网页看板：会话按等你批准、轮到你、工作中、闲置分组，点击卡片跳到对应终端" width="768"></p>
+
 ## 特点
 
 - **零配置**：不用装 hook，不用改启动方式。直接读取各个 CLI 本来就会写的文件（`~/.claude/sessions`、对话记录、`~/.codex/sessions`、`~/.gemini/antigravity-cli`）和进程表。
@@ -20,6 +22,7 @@ npx agent-roster --watch --notify   # 实时刷新，有会话等你时弹 macOS
 npx agent-roster --serve            # 网页看板 http://127.0.0.1:4320
 npx agent-roster --json             # 给脚本、状态栏、仪表盘用
 npx agent-roster focus <pid>        # 把该会话的标签页切到最前
+npx agent-roster --demo --serve     # 用示例数据试用看板
 ```
 
 ## 隐私

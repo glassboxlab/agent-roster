@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // agent-roster: one board for every Claude Code / Codex / Gemini terminal on this machine.
 import http from 'node:http';
-import { collect } from '../src/collect.mjs';
+import { collect as collectLive } from '../src/collect.mjs';
+import { demoSessions } from '../src/demo.mjs';
 import { focusSession, notify } from '../src/focus.mjs';
 import { table, PAGE, LABEL } from '../src/render.mjs';
 
@@ -9,12 +10,16 @@ const argv = process.argv.slice(2);
 const flag = f => argv.includes(f);
 const val = (f, d) => { const i = argv.indexOf(f); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('-') ? argv[i + 1] : d; };
 
+const DEMO = argv.includes('--demo');
+const collect = () => (DEMO ? demoSessions() : collectLive());
+
 const HELP = `agent-roster — see every coding-agent terminal at once
 
   agent-roster              table of all sessions, the ones waiting on you first
   agent-roster --watch      redraw every 2s (add --notify for a macOS alert when one needs you)
   agent-roster --json       machine-readable list
   agent-roster --serve [port]   web board on http://127.0.0.1:4320 (click a card to jump to its tab)
+  agent-roster --demo       use made-up sessions (with any of the above)
   agent-roster focus <pid>  bring that session's Terminal/iTerm2 tab (or its Cursor/VS Code window) to the front
 
 States: needs approval · your turn · working · parked (idle 45m+)
@@ -43,6 +48,7 @@ else if (flag('--serve')) {
     const u = new URL(req.url, 'http://x');
     const send = (code, type, body) => { res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store' }); res.end(body); };
     if (u.pathname === '/api/sessions') { const rows = collect(); if (flag('--notify')) alertChanges(rows); return send(200, 'application/json', JSON.stringify(rows)); }
+    if (u.pathname === '/api/focus' && req.method === 'POST' && req.headers['x-roster'] === '1' && DEMO) return send(200, 'application/json', '{"ok":true,"app":"demo"}');
     if (u.pathname === '/api/focus' && req.method === 'POST' && req.headers['x-roster'] === '1') return send(200, 'application/json', JSON.stringify(focusSession(collect().find(x => x.pid === +u.searchParams.get('pid')) || { pid: +u.searchParams.get('pid') })));
     if (u.pathname === '/') return send(200, 'text/html; charset=utf-8', PAGE);
     send(404, 'text/plain', 'not found');
