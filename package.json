@@ -4,7 +4,7 @@
   "description": "One board for every Claude Code, Codex and Gemini/Antigravity terminal on your machine: who is working, who is waiting on you, and a click to jump to that tab. Zero dependencies, 100% local.",
   "type": "module",
   "bin": {
-    "agent-roster": "./bin/agent-roster.mjs"
+    "agent-roster": "bin/agent-roster.mjs"
   },
   "files": [
     "bin/",
