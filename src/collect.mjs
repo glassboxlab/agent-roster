@@ -103,7 +103,7 @@ export function claudeTranscriptInfo(lines) {
     } else if (d.type === 'user') {
       if (Array.isArray(content)) for (const c of content) if (c?.type === 'tool_result') open.delete(c.tool_use_id);
       const text = typeof content === 'string' ? content : Array.isArray(content) ? content.filter(c => c?.type === 'text').map(c => c.text).join(' ') : '';
-      if (text && !d.isMeta && !/^<(command|local-command|system-reminder|task-notification)/.test(text.trim())) { ask = { t, text: oneLine(text, 160) }; reply = null; }
+      if (text && !d.isMeta && !d.isCompactSummary && !/^This session is being continued from a previous conversation/.test(text.trim()) && !/^<(command|local-command|system-reminder|task-notification)/.test(text.trim())) { ask = { t, text: oneLine(text, 160) }; reply = null; }
     }
   }
   const pending = [...open.values()].pop() || null;

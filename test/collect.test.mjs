@@ -30,7 +30,9 @@ test('Claude transcript: answered tool call is closed; idle is your turn, then p
     line({ type: 'user', timestamp: T('2026-01-01T00:00:02Z'), message: { content: [{ type: 'tool_result', tool_use_id: 't1' }] } }),
     line({ type: 'assistant', timestamp: T('2026-01-01T00:00:03Z'), message: { content: [{ type: 'text', text: 'Done. Want me to push?' }] } }),
   ];
+  lines.push(line({ type: 'user', isCompactSummary: true, timestamp: T('2026-01-01T00:00:04Z'), message: { content: 'This session is being continued from a previous conversation that ran out of context.' } }));
   const info = claudeTranscriptInfo(lines);
+  assert.equal(info.ask, null);   // the compaction summary is not the user's last message
   assert.equal(info.pending, null);
   assert.equal(info.reply.text, 'Done. Want me to push?');
   assert.equal(claudeState('idle', info, 10_000, 5_000), 'your-turn');
