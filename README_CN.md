@@ -17,7 +17,7 @@
 ## 用法
 
 ```bash
-npm install -g github:glassboxlab/agent-roster   # 尚未发布到 npm；也可在下面任一行前加 npx github:glassboxlab/
+npm install -g @glassboxlab/agent-roster   # 也可在下面任一行前加 npx @glassboxlab/
 agent-roster                        # 表格，需要你处理的排最前
 agent-roster --watch --notify       # 实时刷新，有会话等你时弹 macOS 通知
 agent-roster --serve                # 网页看板 http://127.0.0.1:4320

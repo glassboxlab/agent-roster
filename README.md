@@ -28,7 +28,7 @@ $ agent-roster --demo
 ## Use
 
 ```bash
-npm install -g github:glassboxlab/agent-roster   # not on npm yet; or prefix any line below with npx github:glassboxlab/
+npm install -g @glassboxlab/agent-roster   # or prefix any line below with npx @glassboxlab/
 agent-roster                     # table, the ones that need you first
 agent-roster --watch --notify    # live, with a macOS notification when one needs you
 agent-roster --serve             # web board at http://127.0.0.1:4320
