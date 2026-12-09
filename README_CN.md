@@ -17,12 +17,13 @@
 ## 用法
 
 ```bash
-npx agent-roster                    # 表格，需要你处理的排最前
-npx agent-roster --watch --notify   # 实时刷新，有会话等你时弹 macOS 通知
-npx agent-roster --serve            # 网页看板 http://127.0.0.1:4320
-npx agent-roster --json             # 给脚本、状态栏、仪表盘用
-npx agent-roster focus <pid>        # 把该会话的标签页切到最前
-npx agent-roster --demo --serve     # 用示例数据试用看板
+npm install -g github:glassboxlab/agent-roster   # 尚未发布到 npm；也可在下面任一行前加 npx github:glassboxlab/
+agent-roster                        # 表格，需要你处理的排最前
+agent-roster --watch --notify       # 实时刷新，有会话等你时弹 macOS 通知
+agent-roster --serve                # 网页看板 http://127.0.0.1:4320
+agent-roster --json                 # 给脚本、状态栏、仪表盘用
+agent-roster focus <pid>            # 把该会话的标签页切到最前
+agent-roster --demo --serve         # 用示例数据试用看板
 ```
 
 ## 隐私

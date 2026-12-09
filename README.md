@@ -28,12 +28,13 @@ $ agent-roster --demo
 ## Use
 
 ```bash
-npx agent-roster                 # table, the ones that need you first
-npx agent-roster --watch --notify   # live, with a macOS notification when one needs you
-npx agent-roster --serve         # web board at http://127.0.0.1:4320
-npx agent-roster --json          # for scripts, status bars, dashboards
-npx agent-roster focus <pid>     # bring that session's tab to the front
-npx agent-roster --demo --serve  # try the board with made-up sessions
+npm install -g github:glassboxlab/agent-roster   # not on npm yet; or prefix any line below with npx github:glassboxlab/
+agent-roster                     # table, the ones that need you first
+agent-roster --watch --notify    # live, with a macOS notification when one needs you
+agent-roster --serve             # web board at http://127.0.0.1:4320
+agent-roster --json              # for scripts, status bars, dashboards
+agent-roster focus <pid>         # bring that session's tab to the front
+agent-roster --demo --serve      # try the board with made-up sessions
 ```
 
 Extra Claude config dirs: they are found automatically when named `~/.claude-*`; otherwise set `AGENT_ROSTER_CLAUDE_DIRS=/path/a:/path/b`.

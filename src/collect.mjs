@@ -66,7 +66,7 @@ export function routeOf(pid, table, envText) {
   const port = (url.match(/^https?:\/\/(?:127\.0\.0\.1|localhost):(\d+)/) || [])[1];
   if (port) label = (viaHeadroom ? 'Headroom' : proxyName(port)) + ' :' + port;
   else if (/^https?:\/\/(127\.0\.0\.1|localhost)/.test(url)) label = viaHeadroom ? 'Headroom' : 'local proxy';
-  else if (url) label = new URL(url).hostname.replace(/^api\./, '');
+  else if (url) { try { label = new URL(url).hostname.replace(/^api\./, ''); } catch { label = 'custom URL'; } }
   else if (viaHeadroom) label = 'Headroom';
   return { label, url, viaHeadroom };
 }

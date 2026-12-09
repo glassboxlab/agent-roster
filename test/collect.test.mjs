@@ -67,6 +67,7 @@ test('route and host come from the process tree', () => {
   ]);
   assert.equal(routeOf(10, table, 'claude ANTHROPIC_BASE_URL=http://127.0.0.1:8787 X=1').label, 'Headroom :8787');
   assert.equal(routeOf(10, table, 'claude ANTHROPIC_BASE_URL=https://api.example.com').label, 'example.com');
+  assert.equal(routeOf(10, table, 'claude ANTHROPIC_BASE_URL=not-a-url').label, 'custom URL');   // a bad env value must not crash the whole board
   assert.equal(hostOf(10, table).name, 'Cursor');
   assert.deepEqual(cliProcs(table, ['codex']).map(p => p.pid), [20]);   // child process and headless `exec` left out
 });

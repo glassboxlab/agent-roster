@@ -44,15 +44,19 @@ else if (argv[0] === 'focus') {
 } else if (flag('--json')) console.log(JSON.stringify(collect(), null, 2));
 else if (flag('--serve')) {
   const port = +val('--serve', 4320);
+  if (!Number.isInteger(port) || port < 0 || port > 65535) { console.error(`agent-roster: invalid port "${val('--serve', '')}"`); process.exit(1); }
   http.createServer((req, res) => {
     const u = new URL(req.url, 'http://x');
     const send = (code, type, body) => { res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store' }); res.end(body); };
+    // Only answer requests addressed to this machine by name, so a web page cannot reach the board through DNS rebinding.
+    if (!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host || '')) return send(403, 'text/plain', 'forbidden');
     if (u.pathname === '/api/sessions') { const rows = collect(); if (flag('--notify')) alertChanges(rows); return send(200, 'application/json', JSON.stringify(rows)); }
     if (u.pathname === '/api/focus' && req.method === 'POST' && req.headers['x-roster'] === '1' && DEMO) return send(200, 'application/json', '{"ok":true,"app":"demo"}');
     if (u.pathname === '/api/focus' && req.method === 'POST' && req.headers['x-roster'] === '1') return send(200, 'application/json', JSON.stringify(focusSession(collect().find(x => x.pid === +u.searchParams.get('pid')) || { pid: +u.searchParams.get('pid') })));
     if (u.pathname === '/') return send(200, 'text/html; charset=utf-8', PAGE);
     send(404, 'text/plain', 'not found');
-  }).listen(port, '127.0.0.1', () => console.log(`agent-roster board: http://127.0.0.1:${port}`));
+  }).on('error', e => { console.error(e.code === 'EADDRINUSE' ? `agent-roster: port ${port} is already in use (try --serve <port>)` : `agent-roster: ${e.message}`); process.exit(1); })
+    .listen(port, '127.0.0.1', () => console.log(`agent-roster board: http://127.0.0.1:${port}`));
 } else if (flag('--watch')) {
   const draw = () => { const rows = collect(); if (flag('--notify')) alertChanges(rows); process.stdout.write('\x1b[2J\x1b[H' + table(rows) + '\n'); };
   draw(); setInterval(draw, +val('--every', 2) * 1000);
