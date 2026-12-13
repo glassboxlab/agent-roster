@@ -6,7 +6,7 @@ description: Lists every coding-agent terminal session running on this machine (
 # agent-roster
 
 Run `node <this folder>/bin/agent-roster.mjs --json` and read the array. Each row has:
-`agent`, `name`, `cwd`, `state` (`approval` | `your-turn` | `working` | `parked` | `unknown`), `since` (ms), `route` (direct / Headroom :port / gateway host), `host` (Terminal, iTerm2, Cursor, ...), `tty`, `reply` (last thing the agent said), `ask` (last user message), `tool`, `pending` (tool waiting for approval), `pid`.
+`agent`, `name`, `cwd`, `state` (`approval` | `your-turn` | `working` | `parked` | `unknown`), `since` (ms), `route` (direct / Headroom :port / gateway host), `host` (Terminal, iTerm2, Cursor, ...), `tty`, `reply` (last thing the agent said), `ask` (last user message), `tool`, `pending` (tool waiting for approval; `AskUserQuestion` when Claude asked a multiple-choice question, with the question in `reply`), `account` (non-default Claude config dir), `pid`.
 
 - Report the sessions that need the user first (`approval`, then `your-turn`), one line each: name, state, how long, the gist of `reply`.
 - Do not list the session you are running in as something the user needs to answer.
