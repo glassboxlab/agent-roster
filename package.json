@@ -1,7 +1,7 @@
 {
   "name": "@glassboxlab/agent-roster",
-  "version": "0.1.0",
-  "description": "One board for every Claude Code, Codex and Gemini/Antigravity terminal on your machine: who is working, who is waiting on you, and a click to jump to that tab. Zero dependencies, 100% local.",
+  "version": "0.2.0",
+  "description": "One board for every Claude Code, Codex, Gemini and Antigravity terminal on your machine: who is working, who is waiting on you, and a click to jump to that tab. Zero dependencies, 100% local.",
   "type": "module",
   "bin": {
     "agent-roster": "bin/agent-roster.mjs"
@@ -27,7 +27,9 @@
     "dashboard",
     "multi-agent",
     "developer-tools",
-    "macos"
+    "macos",
+    "tmux",
+    "notifications"
   ],
   "license": "MIT",
   "engines": {

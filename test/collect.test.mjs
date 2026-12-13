@@ -74,6 +74,6 @@ test('route and host come from the process tree', () => {
 
 test('table puts a header and one line per session', () => {
   const out = table([{ state: 'your-turn', agent: 'claude', name: 'api', route: 'direct', tty: 'ttys001', since: 0, reply: 'Done.' }], { color: false, width: 120 });
-  assert.match(out, /1 agent sessions · 1 waiting on you/);
+  assert.match(out, /^1 agent session · 1 waiting on you/);
   assert.match(out, /your turn\s+Claude\s+api/);
 });
